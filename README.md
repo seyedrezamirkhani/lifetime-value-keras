@@ -1,10 +1,16 @@
 # Customer Lifetime Value with Keras 3
 
-This is a standalone Keras 3 port of [Google's Customer Lifetime Value project](https://github.com/google/lifetime_value). The Kaggle notebooks run in the PyTorch environment, and the Kaggle regression notebook also runs on JAX from the same source. KDD regression is verified on PyTorch with both MSE and ZILN.
+This standalone port of [Google's Customer Lifetime Value project](https://github.com/google/lifetime_value) uses a shared Keras 3 implementation with PyTorch and JAX backends. The Kaggle notebooks run in the PyTorch environment, and the Kaggle regression notebook also runs on JAX from the same source. KDD regression is verified on PyTorch with both MSE and ZILN.
 
 The ZILN model combines a point mass at zero with a lognormal distribution for positive spend. Its three outputs are the positive-spend logit, the lognormal location, and the unconstrained scale. The loss and expected-spend prediction use `keras.ops`.
 
 Wang, Xiaojing, Liu, Tianqi, and Miao, Jingang (2019). [A Deep Probabilistic Model for Customer Lifetime Value Prediction](https://arxiv.org/abs/1912.07753).
+
+## Related implementations
+
+- TensorFlow 2.22 reference baseline for the Keras port. [lifetime_value](https://github.com/seyedrezamirkhani/lifetime_value)
+- Native PyTorch port with its own training loop. [lifetime-value-pytorch](https://github.com/seyedrezamirkhani/lifetime-value-pytorch)
+- Native JAX port using Flax and Optax. [lifetime-value-jax](https://github.com/seyedrezamirkhani/lifetime-value-jax)
 
 ## Installation
 
